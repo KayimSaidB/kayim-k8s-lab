@@ -3,7 +3,8 @@ set -euo pipefail
 
 # k9s (détecte automatiquement amd64 ou arm64)
 ARCH=$(dpkg --print-architecture)
-curl -sL "https://github.com/derailed/k9s/releases/latest/download/k9s_Linux_${ARCH}.tar.gz" \
+K9S_VERSION=v0.60.0
+curl -sL "https://github.com/derailed/k9s/releases/download/${K9S_VERSION}/k9s_Linux_${ARCH}.tar.gz" \
   | tar xz -C /tmp k9s
 sudo mv /tmp/k9s /usr/local/bin/
 
