@@ -48,4 +48,3 @@ Il semblerait que pipx ne fonctionne pas dans notre configuration actuelle mais 
 "ghcr.io/devcontainers/features/python:1": { "version": "3.12", "installTools": false }
 ```
 On ajoute un false, ici clairement on est face a une situation de keep it simple et où on conserve uniquement ce dont on a besoin c'est important et où l'on doit être specifique! On choisit donc de notre côté de bien spécifier notre version de kind et notre version de k9s.
-
