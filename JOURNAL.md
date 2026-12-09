@@ -48,3 +48,36 @@ Il semblerait que pipx ne fonctionne pas dans notre configuration actuelle mais 
 "ghcr.io/devcontainers/features/python:1": { "version": "3.12", "installTools": false }
 ```
 On ajoute un false, ici clairement on est face a une situation de keep it simple et où on conserve uniquement ce dont on a besoin c'est important et où l'on doit être specifique! On choisit donc de notre côté de bien spécifier notre version de kind et notre version de k9s.
+
+### Jour 2 : Premiere definition
+
+Pods : 
+
+Alors on commence par le pod la plus petite unité de calcul manipulé par Kube, on parle d'un ou plusieurs containers qui partagent le stockage et des ressources reseaux. Ce qui est contenu dans un pod du coup est toujours co-schedulé et tourne dans un contexte partagé.
+
+Deployment : 
+
+Un Deployment ca gere un set de pods pour faire tourner une application qui n'a pas besoin de conserver un state. Pour cela il utilise aussi un ReplicaSet qui assure qu'un certain nombre de pods tournent en même temps.
+
+Service : 
+
+Abstraction qui permet de connecter les pods au reseau ca permet d'avoir un dns stable devant les pods qui sont ephemeres. Que ce soit vers l'exterieur ou pour communiquer entre eux.
+
+
+``
+k create deployment web --image=nginx:1.27 --replicas=3
+k get deploy,rs,pods --show-labels
+``
+Quand on fait ce deploiement on cree un replicaset automattiquement.
+On peut scale assez facilement c'est assez impressionnant en terme de cluster management, 
+Comment il sait quel replicatset supprimer ? Il va supprimer ceux qui tournent pas encore, les moins couteux puis les ceux sur noeuds qui en hebergent le plus les recents
+POur la mise a jour/rollout comment il a associé le keyword rollout? Pas besoin de congiruation le suivi des versions se fait automatiquement chaque fois qu'on change le modele du pod
+Quand je fais le rollout et que ca fail il garde les anciens pods c'est stylé
+
+Choses a retenir : 
+
+- Un pod seul ne se surveille pas et ne se controle pas c'est au travers d'un deploiement, on definit un nombre de replicat set et la boucle de réconciliation fait le taff pour etre sur de maintenir le nombre constant
+- Quand l'image n'existe pas : Deployment -> cree un nouveau ReplicaSet -> Cherche a creer le pod, n'y arrive pas reste bloqué donc Deployment ne finit jamais les anciens qui tournent
+- un Service permet d'avoir un nom stable resolu par le DNS et une IP virtuelle fixe et une repartition du traffic plutot que se baser sur les pods et leurs ips changeantes 
+
+
