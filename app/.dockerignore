@@ -1,0 +1,6 @@
+# Le contexte de build ne contient que ce dont l'image a besoin.
+# Évite d'envoyer (et de risquer d'embarquer) .env, venvs, caches...
+*
+!requirements.txt
+!playlist_api/
+**/__pycache__

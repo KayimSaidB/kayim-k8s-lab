@@ -1,0 +1,418 @@
+{
+  "_note": [
+    "Catalogue de démonstration, chargé par `python -m playlist_api.seed`.",
+    "Titres et dates de sortie : recoupés autant que possible (discographies publiques).",
+    "Durées : approximatives. Popularité (0-100) : inventée pour la démo.",
+    "release_date à null quand seule l'année (ou rien) est connue avec certitude.",
+    "Le titre de la sortie (album, EP...) n'est pas encore stocké : il prépare une future table albums.",
+    "Champs d'une sortie appliqués à tous ses morceaux (release_date, producer, explicit, genres), surchargeables par morceau."
+  ],
+  "artists": [
+    {
+      "name": "SZA", "kind": "solo", "genres": ["r&b", "neo soul"], "country": "US",
+      "releases": [
+        {"title": "Ctrl", "release_date": "2017-06-09", "tracks": [
+          {"title": "Love Galore", "duration": "4:35", "popularity": 78, "explicit": true},
+          {"title": "The Weekend", "duration": "4:32", "popularity": 81},
+          {"title": "Garden (Say It Like Dat)", "duration": "3:28", "popularity": 70},
+          {"title": "Broken Clocks", "duration": "3:51", "popularity": 74},
+          {"title": "Drew Barrymore", "duration": "3:51", "popularity": 68},
+          {"title": "Supermodel", "duration": "3:01", "popularity": 66}
+        ]},
+        {"title": "SOS", "release_date": "2022-12-09", "tracks": [
+          {"title": "Kill Bill", "duration": "2:33", "popularity": 92, "explicit": true},
+          {"title": "Snooze", "duration": "3:21", "popularity": 88},
+          {"title": "Nobody Gets Me", "duration": "3:00", "popularity": 84},
+          {"title": "Shirt", "duration": "3:01", "popularity": 80, "explicit": true},
+          {"title": "Good Days", "duration": "4:39", "popularity": 82}
+        ]},
+        {"title": "Saturn (single)", "release_date": "2024-02-22", "tracks": [
+          {"title": "Saturn", "duration": "3:06", "popularity": 85}
+        ]}
+      ]
+    },
+    {
+      "name": "Daft Punk", "kind": "group", "genres": ["electro", "house", "french touch"], "country": "FR", "formed_year": 1993,
+      "releases": [
+        {"title": "Homework", "release_date": "1997-01-20", "producer": "Daft Punk", "tracks": [
+          {"title": "Around the World", "duration": "7:09", "popularity": 80},
+          {"title": "Da Funk", "duration": "5:28", "popularity": 70},
+          {"title": "Revolution 909", "duration": "5:26", "popularity": 55}
+        ]},
+        {"title": "Discovery", "release_date": "2001-03-12", "producer": "Daft Punk", "tracks": [
+          {"title": "One More Time", "duration": "5:20", "popularity": 85},
+          {"title": "Aerodynamic", "duration": "3:27", "popularity": 68},
+          {"title": "Digital Love", "duration": "4:58", "popularity": 78},
+          {"title": "Harder, Better, Faster, Stronger", "duration": "3:44", "popularity": 83},
+          {"title": "Something About Us", "duration": "3:51", "popularity": 76},
+          {"title": "Face to Face", "duration": "4:00", "popularity": 60}
+        ]},
+        {"title": "Human After All", "release_date": "2005-03-14", "producer": "Daft Punk", "tracks": [
+          {"title": "Robot Rock", "duration": "4:47", "popularity": 62},
+          {"title": "Technologic", "duration": "4:44", "popularity": 64}
+        ]},
+        {"title": "Random Access Memories", "release_date": "2013-05-17", "producer": "Daft Punk", "genres": ["disco", "funk", "electro"], "tracks": [
+          {"title": "Giorgio by Moroder", "duration": "9:04", "popularity": 66},
+          {"title": "Instant Crush", "duration": "5:37", "popularity": 82},
+          {"title": "Lose Yourself to Dance", "duration": "5:53", "popularity": 74},
+          {"title": "Get Lucky", "duration": "6:09", "popularity": 90}
+        ]}
+      ]
+    },
+    {
+      "name": "Drake", "kind": "solo", "genres": ["hip-hop", "r&b"], "country": "CA",
+      "releases": [
+        {"title": "Take Care", "release_date": "2011-11-15", "explicit": true, "tracks": [
+          {"title": "Headlines", "duration": "3:56", "popularity": 72, "producer": "Boi-1da"},
+          {"title": "Marvins Room", "duration": "5:47", "popularity": 74, "producer": "40"},
+          {"title": "Take Care", "duration": "4:37", "popularity": 78, "producer": "Jamie xx", "explicit": false}
+        ]},
+        {"title": "Nothing Was the Same", "release_date": "2013-09-24", "tracks": [
+          {"title": "Started from the Bottom", "duration": "2:54", "popularity": 80, "producer": "Mike Zombie", "explicit": true},
+          {"title": "Hold On, We're Going Home", "duration": "3:47", "popularity": 85, "producer": "Nineteen85"}
+        ]},
+        {"title": "Views", "release_date": "2016-04-29", "producer": "Nineteen85", "tracks": [
+          {"title": "One Dance", "duration": "2:54", "popularity": 88},
+          {"title": "Hotline Bling", "duration": "4:27", "popularity": 86}
+        ]},
+        {"title": "More Life", "release_date": "2017-03-18", "tracks": [
+          {"title": "Passionfruit", "duration": "4:58", "popularity": 82, "producer": "Nana Rogues"}
+        ]},
+        {"title": "Scorpion", "release_date": "2018-06-29", "explicit": true, "tracks": [
+          {"title": "God's Plan", "duration": "3:19", "popularity": 90, "producer": "Cardo, Yung Exclusive, Boi-1da"},
+          {"title": "Nice for What", "duration": "3:30", "popularity": 84, "producer": "Murda Beatz"},
+          {"title": "In My Feelings", "duration": "3:37", "popularity": 83}
+        ]}
+      ]
+    },
+    {
+      "name": "Kendrick Lamar", "kind": "solo", "genres": ["hip-hop"], "country": "US",
+      "releases": [
+        {"title": "good kid, m.A.A.d city", "release_date": "2012-10-22", "explicit": true, "tracks": [
+          {"title": "Bitch, Don't Kill My Vibe", "duration": "5:10", "popularity": 78, "producer": "Sounwave"},
+          {"title": "Backseat Freestyle", "duration": "3:32", "popularity": 76, "producer": "Hit-Boy"},
+          {"title": "Money Trees", "duration": "6:26", "popularity": 87, "producer": "DJ Dahi"},
+          {"title": "Swimming Pools (Drank)", "duration": "5:13", "popularity": 82, "producer": "T-Minus"},
+          {"title": "m.A.A.d city", "duration": "5:50", "popularity": 74}
+        ]},
+        {"title": "To Pimp a Butterfly", "release_date": "2015-03-15", "explicit": true, "tracks": [
+          {"title": "King Kunta", "duration": "3:54", "popularity": 78},
+          {"title": "Alright", "duration": "3:39", "popularity": 84, "producer": "Pharrell Williams, Sounwave"},
+          {"title": "The Blacker the Berry", "duration": "5:28", "popularity": 65}
+        ]},
+        {"title": "DAMN.", "release_date": "2017-04-14", "explicit": true, "tracks": [
+          {"title": "DNA.", "duration": "3:05", "popularity": 84, "producer": "Mike WiLL Made-It"},
+          {"title": "LOYALTY.", "duration": "3:47", "popularity": 74},
+          {"title": "HUMBLE.", "duration": "2:57", "popularity": 90, "producer": "Mike WiLL Made-It"},
+          {"title": "LOVE.", "duration": "3:33", "popularity": 82}
+        ]},
+        {"title": "Not Like Us (single)", "release_date": "2024-05-04", "explicit": true, "tracks": [
+          {"title": "Not Like Us", "duration": "4:34", "popularity": 92, "producer": "Mustard"}
+        ]},
+        {"title": "GNX", "release_date": "2024-11-22", "explicit": true, "tracks": [
+          {"title": "squabble up", "duration": "2:37", "popularity": 80},
+          {"title": "luther", "duration": "2:57", "popularity": 86},
+          {"title": "tv off", "duration": "3:40", "popularity": 82}
+        ]}
+      ]
+    },
+    {
+      "name": "Disiz", "kind": "solo", "genres": ["hip-hop", "rap français"], "country": "FR",
+      "releases": [
+        {"title": "Le Poisson rouge", "release_date": null, "tracks": [
+          {"title": "J'pète les plombs", "duration": "3:50", "popularity": 70}
+        ]},
+        {"title": "Les histoires extraordinaires d'un jeune de banlieue", "release_date": null, "tracks": [
+          {"title": "Inspecteur Disiz", "duration": "3:40", "popularity": 50}
+        ]},
+        {"title": "L'Amour", "release_date": null, "tracks": [
+          {"title": "Rencontre", "duration": "3:40", "popularity": 78, "explicit": true},
+          {"title": "Casino", "duration": "3:20", "popularity": 60},
+          {"title": "Tue l'amour", "duration": "3:10", "popularity": 58},
+          {"title": "Catcheur", "duration": "3:00", "popularity": 55}
+        ]}
+      ]
+    },
+    {
+      "name": "Alpha Wann", "kind": "solo", "genres": ["hip-hop", "rap français"], "country": "FR",
+      "releases": [
+        {"title": "Une main lave l'autre", "release_date": "2018-09-21", "explicit": true, "tracks": [
+          {"title": "Le Piège", "duration": "3:30", "popularity": 66},
+          {"title": "Starsky & Hutch", "duration": "3:20", "popularity": 58},
+          {"title": "Stupéfiant et noir", "duration": "3:40", "popularity": 60},
+          {"title": "Olive & Tom", "duration": "3:10", "popularity": 57},
+          {"title": "Fugees", "duration": "3:30", "popularity": 59},
+          {"title": "Une main lave l'autre", "duration": "3:50", "popularity": 62}
+        ]}
+      ]
+    },
+    {
+      "name": "Isha", "kind": "solo", "genres": ["hip-hop", "rap français"], "country": "BE",
+      "releases": [
+        {"title": "La vie augmente, Vol. 3", "release_date": "2020-02-07", "explicit": true, "tracks": [
+          {"title": "Durag", "duration": "3:10", "popularity": 55},
+          {"title": "Bad Boy (feat. Green Montana)", "duration": "3:20", "popularity": 60},
+          {"title": "Tradition (feat. PLK)", "duration": "3:30", "popularity": 66},
+          {"title": "Les magiciens", "duration": "3:20", "popularity": 54},
+          {"title": "Magma", "duration": "3:00", "popularity": 52},
+          {"title": "Chaud devant", "duration": "3:10", "popularity": 50}
+        ]},
+        {"title": "Labrador bleu", "release_date": "2022-04-15", "tracks": [
+          {"title": "Labrador bleu", "duration": "3:30", "popularity": 58}
+        ]}
+      ]
+    },
+    {
+      "name": "iri", "kind": "solo", "genres": ["j-pop", "r&b", "hip-hop"], "country": "JP",
+      "releases": [
+        {"title": "Watashi (single)", "release_date": "2017-03-22", "tracks": [
+          {"title": "Watashi", "duration": "3:50", "popularity": 52}
+        ]},
+        {"title": "Sparkle", "release_date": "2020-03-25", "tracks": [
+          {"title": "Sparkle", "duration": "3:40", "popularity": 58}
+        ]},
+        {"title": "Titres divers", "release_date": null, "tracks": [
+          {"title": "Wonderland", "duration": "4:00", "popularity": 64},
+          {"title": "Corner", "duration": "3:40", "popularity": 50},
+          {"title": "Season", "duration": "3:50", "popularity": 50},
+          {"title": "24-25", "duration": "3:30", "popularity": 48},
+          {"title": "Only One", "duration": "3:40", "popularity": 47}
+        ]}
+      ]
+    },
+    {
+      "name": "m-flo", "kind": "group", "genres": ["j-pop", "hip-hop", "electro"], "country": "JP", "formed_year": 1998,
+      "releases": [
+        {"title": "Titres divers", "release_date": null, "producer": "m-flo", "tracks": [
+          {"title": "come again", "duration": "5:10", "popularity": 66},
+          {"title": "let go", "duration": "4:50", "popularity": 58},
+          {"title": "the Love Bug", "duration": "4:40", "popularity": 57},
+          {"title": "Lotta Love", "duration": "4:30", "popularity": 54},
+          {"title": "been so long", "duration": "4:40", "popularity": 52}
+        ]}
+      ]
+    },
+    {
+      "name": "Carimi", "kind": "group", "genres": ["kompa"], "country": "HT", "formed_year": 2001,
+      "releases": [
+        {"title": "Bang Bang", "release_date": null, "tracks": [
+          {"title": "Ayiti Bang Bang", "duration": "5:00", "popularity": 62}
+        ]},
+        {"title": "Buzz", "release_date": null, "tracks": [
+          {"title": "Buzz", "duration": "5:10", "popularity": 50}
+        ]},
+        {"title": "Titres divers", "release_date": null, "tracks": [
+          {"title": "Carry Me", "duration": "5:20", "popularity": 52},
+          {"title": "Apiye", "duration": "5:00", "popularity": 45},
+          {"title": "Wanrage", "duration": "5:10", "popularity": 44},
+          {"title": "I Want To Be", "duration": "4:50", "popularity": 46}
+        ]}
+      ]
+    },
+    {
+      "name": "Aminé", "kind": "solo", "genres": ["hip-hop"], "country": "US",
+      "releases": [
+        {"title": "Good for You", "release_date": "2017-07-28", "tracks": [
+          {"title": "Caroline", "duration": "3:30", "popularity": 76, "explicit": true},
+          {"title": "Spice Girl", "duration": "3:18", "popularity": 64},
+          {"title": "REDMERCEDES", "duration": "3:03", "popularity": 60}
+        ]},
+        {"title": "ONEPOINTFIVE", "release_date": "2018-08-14", "tracks": [
+          {"title": "Reel It In", "duration": "2:31", "popularity": 66, "explicit": true}
+        ]},
+        {"title": "Limbo", "release_date": "2020-08-07", "tracks": [
+          {"title": "Compensating (feat. Young Thug)", "duration": "3:22", "popularity": 58, "explicit": true}
+        ]},
+        {"title": "KAYTRAMINÉ", "release_date": "2023-05-19", "tracks": [
+          {"title": "4EVA (feat. Pharrell Williams)", "duration": "3:00", "popularity": 66, "producer": "Kaytranada"}
+        ]}
+      ]
+    },
+    {
+      "name": "Shaka Ponk", "kind": "group", "genres": ["rock", "electro"], "country": "FR", "formed_year": 2002,
+      "releases": [
+        {"title": "Titres divers", "release_date": null, "tracks": [
+          {"title": "My Name Is Stain", "duration": "3:40", "popularity": 66},
+          {"title": "I'm Picky", "duration": "3:30", "popularity": 60},
+          {"title": "Let's Bang", "duration": "3:40", "popularity": 56},
+          {"title": "Wanna Get Free", "duration": "4:00", "popularity": 52}
+        ]}
+      ]
+    },
+    {
+      "name": "Novelists", "kind": "group", "genres": ["metalcore", "metal progressif"], "country": "FR", "formed_year": 2013,
+      "releases": [
+        {"title": "Souvenirs", "release_date": null, "tracks": [
+          {"title": "Gravity", "duration": "4:00", "popularity": 50}
+        ]},
+        {"title": "Noir", "release_date": null, "tracks": [
+          {"title": "The Light, the Fire", "duration": "4:00", "popularity": 54},
+          {"title": "L'appel du vide", "duration": "4:00", "popularity": 48},
+          {"title": "Lead the Light", "duration": "4:00", "popularity": 47}
+        ]},
+        {"title": "C'est la Vie", "release_date": "2020-01-24", "tracks": [
+          {"title": "Somebody Else", "duration": "3:40", "popularity": 50},
+          {"title": "Deep Blue", "duration": "3:40", "popularity": 46},
+          {"title": "Lily", "duration": "3:40", "popularity": 52},
+          {"title": "Modern Slave", "duration": "3:40", "popularity": 45},
+          {"title": "C'est la Vie", "duration": "3:40", "popularity": 53},
+          {"title": "Head Rush", "duration": "3:40", "popularity": 44},
+          {"title": "Kings of Ignorance", "duration": "3:40", "popularity": 43},
+          {"title": "Rain", "duration": "3:40", "popularity": 44},
+          {"title": "Human Condition", "duration": "3:40", "popularity": 45}
+        ]},
+        {"title": "Lost Cause (single)", "release_date": null, "tracks": [
+          {"title": "Lost Cause", "duration": "3:40", "popularity": 50}
+        ]},
+        {"title": "Déjà Vu", "release_date": null, "tracks": [
+          {"title": "Smoke Signals", "duration": "3:34", "popularity": 48},
+          {"title": "Heretic", "duration": "3:22", "popularity": 46},
+          {"title": "Made By Design", "duration": "3:18", "popularity": 45},
+          {"title": "The Answer", "duration": "3:28", "popularity": 49},
+          {"title": "Terrorist", "duration": "3:47", "popularity": 44}
+        ]},
+        {"title": "CODA", "release_date": null, "tracks": [
+          {"title": "All for Nothing", "duration": "3:40", "popularity": 50},
+          {"title": "Say My Name", "duration": "3:40", "popularity": 49}
+        ]}
+      ]
+    },
+    {
+      "name": "Green Day", "kind": "group", "genres": ["punk rock", "rock"], "country": "US", "formed_year": 1987,
+      "releases": [
+        {"title": "Dookie", "release_date": "1994-02-01", "producer": "Rob Cavallo, Green Day", "tracks": [
+          {"title": "Longview", "duration": "3:59", "popularity": 75, "explicit": true},
+          {"title": "Welcome to Paradise", "duration": "3:44", "popularity": 62},
+          {"title": "Basket Case", "duration": "3:01", "popularity": 85},
+          {"title": "When I Come Around", "duration": "2:58", "popularity": 78}
+        ]},
+        {"title": "Nimrod", "release_date": "1997-10-14", "producer": "Rob Cavallo, Green Day", "tracks": [
+          {"title": "Good Riddance (Time of Your Life)", "duration": "2:34", "popularity": 80}
+        ]},
+        {"title": "American Idiot", "release_date": "2004-09-21", "producer": "Rob Cavallo, Green Day", "tracks": [
+          {"title": "American Idiot", "duration": "2:56", "popularity": 84, "explicit": true},
+          {"title": "Jesus of Suburbia", "duration": "9:08", "popularity": 70},
+          {"title": "Holiday", "duration": "3:52", "popularity": 76, "explicit": true},
+          {"title": "Boulevard of Broken Dreams", "duration": "4:20", "popularity": 88},
+          {"title": "Wake Me Up When September Ends", "duration": "4:45", "popularity": 82}
+        ]},
+        {"title": "21st Century Breakdown", "release_date": "2009-05-15", "producer": "Butch Vig, Green Day", "tracks": [
+          {"title": "21 Guns", "duration": "5:21", "popularity": 72}
+        ]}
+      ]
+    },
+    {
+      "name": "Asake", "kind": "solo", "genres": ["afrobeats", "amapiano"], "country": "NG",
+      "releases": [
+        {"title": "Mr. Money with the Vibe", "release_date": "2022-09-08", "producer": "Magicsticks", "tracks": [
+          {"title": "Joha", "duration": "2:40", "popularity": 70},
+          {"title": "Terminator", "duration": "3:00", "popularity": 74},
+          {"title": "Organise", "duration": "2:40", "popularity": 68},
+          {"title": "Sungba", "duration": "3:10", "popularity": 76},
+          {"title": "Peace Be Unto You (PBUY)", "duration": "2:40", "popularity": 72}
+        ]},
+        {"title": "Work of Art", "release_date": "2023-06-16", "producer": "Magicsticks", "tracks": [
+          {"title": "Lonely at the Top", "duration": "2:40", "popularity": 80},
+          {"title": "2:30", "duration": "2:30", "popularity": 70},
+          {"title": "Amapiano (feat. Olamide)", "duration": "2:50", "popularity": 72},
+          {"title": "Basquiat", "duration": "2:40", "popularity": 62}
+        ]},
+        {"title": "Lungu Boy", "release_date": "2024-08-09", "tracks": [
+          {"title": "Active (with Travis Scott)", "duration": "2:50", "popularity": 66},
+          {"title": "MMS (with Wizkid)", "duration": "3:00", "popularity": 70}
+        ]}
+      ]
+    },
+    {
+      "name": "857-yaku", "kind": "solo", "genres": ["r&b", "hip-hop"], "country": "FR",
+      "releases": [
+        {"title": "SOSAMACHI vol.1", "release_date": null, "tracks": [
+          {"title": "seiko", "duration": "2:40", "popularity": 35},
+          {"title": "saïgon", "duration": "2:40", "popularity": 38},
+          {"title": "lampe à lave", "duration": "2:40", "popularity": 33},
+          {"title": "mêmes choses/mêmes problèmes (feat. Tuerie)", "duration": "3:00", "popularity": 36}
+        ]}
+      ]
+    },
+    {
+      "name": "Prince Waly", "kind": "solo", "genres": ["hip-hop", "rap français"], "country": "FR",
+      "releases": [
+        {"title": "Moussa", "release_date": "2022-09-30", "explicit": true, "tracks": [
+          {"title": "Bleu (feat. Feu! Chatterton)", "duration": "3:10", "popularity": 52},
+          {"title": "Walygator", "duration": "2:50", "popularity": 50},
+          {"title": "Balotelli (feat. Freeze Corleone)", "duration": "3:00", "popularity": 60},
+          {"title": "Messe", "duration": "2:50", "popularity": 46},
+          {"title": "Problème (feat. Luidji & Makala)", "duration": "3:20", "popularity": 54},
+          {"title": "Mercy", "duration": "3:00", "popularity": 48}
+        ]}
+      ]
+    },
+    {
+      "name": "Laurent Voulzy", "kind": "solo", "genres": ["pop", "variété française"], "country": "FR",
+      "releases": [
+        {"title": "Titres divers", "release_date": null, "tracks": [
+          {"title": "Rockollection", "duration": "6:40", "popularity": 66},
+          {"title": "Le Cœur grenadine", "duration": "4:00", "popularity": 58},
+          {"title": "Belle-Île-en-Mer, Marie-Galante", "duration": "4:30", "popularity": 70},
+          {"title": "Les Nuits sans Kim Wilde", "duration": "4:00", "popularity": 54},
+          {"title": "Le Pouvoir des fleurs", "duration": "4:30", "popularity": 64}
+        ]}
+      ]
+    },
+    {
+      "name": "Salim Ali Amir", "kind": "solo", "genres": ["musique comorienne", "twarab"], "country": "KM",
+      "releases": [
+        {"title": "Ripvirwa", "release_date": null, "tracks": [
+          {"title": "Neke Bahi", "duration": "5:00", "popularity": 32}
+        ]},
+        {"title": "Shiyengo", "release_date": null, "tracks": [
+          {"title": "Anda", "duration": "5:00", "popularity": 30},
+          {"title": "Mdwa Mbe", "duration": "5:00", "popularity": 29}
+        ]},
+        {"title": "Nostalgie", "release_date": null, "tracks": [
+          {"title": "Mdjewiri", "duration": "5:00", "popularity": 31}
+        ]},
+        {"title": "Namwayele", "release_date": null, "tracks": [
+          {"title": "Djilele", "duration": "5:00", "popularity": 30}
+        ]},
+        {"title": "Mkwadju", "release_date": null, "tracks": [
+          {"title": "Ndola", "duration": "5:00", "popularity": 30},
+          {"title": "Mkwadju", "duration": "5:00", "popularity": 33}
+        ]},
+        {"title": "Tsi Wono Zindji", "release_date": null, "tracks": [
+          {"title": "Ankili", "duration": "5:00", "popularity": 31}
+        ]}
+      ]
+    },
+    {
+      "name": "Queen", "kind": "group", "genres": ["rock"], "country": "GB", "formed_year": 1970,
+      "releases": [
+        {"title": "A Night at the Opera", "release_date": "1975-11-21", "producer": "Roy Thomas Baker, Queen", "tracks": [
+          {"title": "You're My Best Friend", "duration": "2:50", "popularity": 80},
+          {"title": "Love of My Life", "duration": "3:38", "popularity": 78},
+          {"title": "Bohemian Rhapsody", "duration": "5:55", "popularity": 92}
+        ]},
+        {"title": "News of the World", "release_date": "1977-10-28", "producer": "Queen, Mike Stone", "tracks": [
+          {"title": "We Will Rock You", "duration": "2:02", "popularity": 88},
+          {"title": "We Are the Champions", "duration": "2:59", "popularity": 86}
+        ]},
+        {"title": "Jazz", "release_date": "1978-11-10", "producer": "Queen, Roy Thomas Baker", "tracks": [
+          {"title": "Don't Stop Me Now", "duration": "3:29", "popularity": 90}
+        ]},
+        {"title": "The Game", "release_date": "1980-06-30", "producer": "Queen, Mack", "tracks": [
+          {"title": "Another One Bites the Dust", "duration": "3:35", "popularity": 87}
+        ]},
+        {"title": "Hot Space", "release_date": "1982-05-21", "producer": "Queen, David Bowie", "tracks": [
+          {"title": "Under Pressure (with David Bowie)", "duration": "4:08", "popularity": 85}
+        ]},
+        {"title": "A Kind of Magic", "release_date": "1986-06-02", "producer": "Queen, Mack", "tracks": [
+          {"title": "A Kind of Magic", "duration": "4:24", "popularity": 74},
+          {"title": "Who Wants to Live Forever", "duration": "5:15", "popularity": 70}
+        ]},
+        {"title": "Innuendo", "release_date": "1991-02-04", "producer": "Queen, David Richards", "tracks": [
+          {"title": "The Show Must Go On", "duration": "4:35", "popularity": 83}
+        ]}
+      ]
+    }
+  ]
+}

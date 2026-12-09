@@ -1,0 +1,67 @@
+# Environnement local : l'API + PostgreSQL.
+#   cp .env.example .env && docker compose up --build
+#
+# Les identifiants ne sont pas écrits ici : ils viennent de .env (non
+# versionné). La syntaxe ${VAR:?message} fait échouer compose si la variable
+# manque, plutôt que de démarrer avec une valeur vide.
+
+name: playlist-api
+
+# Ancre YAML : la connexion à la base, partagée par l'API et le seed.
+x-db-env: &db-env
+  DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+services:
+  db:
+    image: postgres:18.7-alpine3.25
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?copiez .env.example en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copiez .env.example en .env}
+      POSTGRES_DB: ${POSTGRES_DB:?copiez .env.example en .env}
+    volumes:
+      # Depuis Postgres 18, l'image attend le volume sur /var/lib/postgresql
+      # (et plus /var/lib/postgresql/data comme avant).
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # Pas de "ports:" : la base n'est joignable que par l'API, sur le réseau
+    # interne de compose (comme un Service ClusterIP dans Kubernetes).
+
+  api:
+    build: .
+    image: playlist-api:dev
+    environment:
+      # "db" (dans DATABASE_URL) = nom du service : le DNS interne de compose
+      # le résout, comme le DNS de Kubernetes résout le nom d'un Service.
+      <<: *db-env
+      PORT: "8000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    # Laisse à l'API le temps de finir ses requêtes après SIGTERM
+    # (équivalent de terminationGracePeriodSeconds).
+    stop_grace_period: 30s
+
+  # Tâche ponctuelle : remplit la base avec le catalogue de démo, puis
+  # s'arrête. Le profil "seed" l'exclut de `docker compose up` ; on la lance
+  # explicitement avec `docker compose run --rm seed`. (Équivalent d'un Job
+  # Kubernetes : même image que l'API, autre commande.)
+  seed:
+    image: playlist-api:dev
+    build: .
+    profiles: ["seed"]
+    command: ["python", "-m", "playlist_api.seed"]
+    environment:
+      <<: *db-env
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

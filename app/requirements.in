@@ -1,0 +1,7 @@
+# Dépendances directes. Le fichier figé (avec les dépendances transitives)
+# est requirements.txt, généré par :
+#   uv pip compile requirements.in --python-version 3.12 -o requirements.txt
+fastapi
+uvicorn
+psycopg[binary]
+psycopg-pool
