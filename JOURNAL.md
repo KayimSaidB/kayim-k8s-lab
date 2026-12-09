@@ -63,6 +63,10 @@ Service :
 
 Abstraction qui permet de connecter les pods au reseau ca permet d'avoir un dns stable devant les pods qui sont ephemeres. Que ce soit vers l'exterieur ou pour communiquer entre eux.
 
+Cluster creation : 
+
+kind create cluster --name lab
+
 
 ``
 k create deployment web --image=nginx:1.27 --replicas=3
@@ -79,5 +83,28 @@ Choses a retenir :
 - Un pod seul ne se surveille pas et ne se controle pas c'est au travers d'un deploiement, on definit un nombre de replicat set et la boucle de réconciliation fait le taff pour etre sur de maintenir le nombre constant
 - Quand l'image n'existe pas : Deployment -> cree un nouveau ReplicaSet -> Cherche a creer le pod, n'y arrive pas reste bloqué donc Deployment ne finit jamais les anciens qui tournent
 - un Service permet d'avoir un nom stable resolu par le DNS et une IP virtuelle fixe et une repartition du traffic plutot que se baser sur les pods et leurs ips changeantes 
+
+### Jour 3 : Setup de l'api
+On choisit de faire une api qui va venir stocker des users, des playlists, des morceaux et qui va venir tourner  avec Kubernetes. 
+Dedans j'ai un fichier de config qui vient stocker la configuration et les variables d'environnement et venir empecher de demarrer  l'application de si la configuration est invalide.  
+config.py va lire des variables d'environnement et la COnfigMap et le Secret de Kube va lui fournir.
+Derreire on a des routes pour check la livenessProbe et la readinessProbe qui nous permette de savoir si le processus repond et si la base repondent.
+La livenessProbe permet de check si le process est vivant mais check pas la base donc ne va aps redemarrer les pods si par exemple le readyz passe pas.
+On va avoir un main qui lance le serveur et qui s'arrete au bout de 20 secondes quand il recoit le SIG_TERM.
+Un dockerfile qui decrit comment construit notre python et l'exection du code, derreire c'est aussi l'image de notre deployement.
+Dans le docker-compose on va retrouver la description de nos différents éléments.
+
+
+Chose a retenir : 
+
+- compose lance des conteneurs directement sur Docker, alors que kind fait tourner un cluster Kubernetes dans un conteneur Docker (lab-control-plane). Ce sont deux mondes séparés. C'est pour ça qu'il a fallu un kind load : sans lui, l'image construite sur un  Docker n'est pas visible depuis le cluster
+
+la probe c'est une question posé au conteneur il en existe 3 types
+liveness -> es tu encore vivant, en cas d'échec, Kubernetes redémarre le conteneu
+readiness -> es tu pret a bosser, en cas d'échec, il retire le pod du Service, sans le tuer 
+startup -> as tu fini de demarrer ? les deux autres attendent qu'elle ait réussi avant de se lancer
+
+SIGTERM = "merci de t'arrêter
+Le docker compose lit le yml et remplace par les valeurs de env et cree le containeur avec ce qu'il faut pour mon app et constuit les differents services ( db et api rosso modo la premeire accompagné d'un volume pous le stockage )
 
 
