@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: playlist-api
+  name: playlist-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: playlist-api
+  strategy: {}
+  template:
+    metadata:
+      labels:
+        app: playlist-api
+    spec:
+      containers:
+      - image: playlist-api:0.1.0
+        name: playlist-api
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DATABASE_URL
+          value: postgresql://playlist:change-me@postgres:5432/playlist
+        startupProbe:
+          httpGet: { path: /healthz, port: 8000 }
+          periodSeconds: 2
+          failureThreshold: 20      # 40 s pour démarrer, plus que les 30 s d'attente de la base
+        readinessProbe:
+          httpGet: { path: /readyz, port: 8000 }
+          periodSeconds: 5
+          failureThreshold: 3
+        livenessProbe:
+          httpGet: { path: /healthz, port: 8000 }
+          periodSeconds: 10
+          failureThreshold: 3
+status: {}
