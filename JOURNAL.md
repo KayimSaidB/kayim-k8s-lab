@@ -116,8 +116,8 @@ yaml
 
 On peut creer un fichier de deploiement rien qu'avec une commande
 
-Quand on a une Error CrashLoopBackOff ca tourne en boucle, checker les logs et faire k get logs fonctionnent bien ainsi que plonger dans k9s qui nous permet de récupérer pas mal d'infos.
-Readiness en echec le pod reste en vie ( on reach pas la base ) mais liveness ca restart direct, donc liveness ne doit pas tester la base sinon c'est casacade de restart. Le probe ne va vérifier que ce qu'il teste dans notre cas il check seulement qu'on accede a la base mais si celle ci est vide (typiquement nos artistes pas rempli ) bah il va pleurer non plus.
+Quand on a une Error CrashLoopBackOff ca tourne en boucle, checker les logs et faire k logs fonctionnent bien ainsi que plonger dans k9s qui nous permet de récupérer pas mal d'infos.
+Readiness en echec le pod reste en vie ( on reach pas la base ) mais liveness ca restart presque direct (threshold plus timeout), donc liveness ne doit pas tester la base sinon c'est casacade de restart. Le probe ne va vérifier que ce qu'il teste dans notre cas il check seulement qu'on accede a la base mais si celle ci n'a pas de table bah il va pas pleurer non plus.
 Le service il transmet qu'aux pods qui sont prets, EndpointSlice va garder les adresses donc ca peut etre missleading faut vraiment faire le describe pour voir si c'est ready or not (here i come you cant hide ..)
 Le port-forward est connecté au pod si celui ci meurt faut le refaire c'est pas direct au service.
 PAs de stockage permanent en base par defaut si c'est juste au sein du pod : 
