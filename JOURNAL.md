@@ -127,3 +127,42 @@ Si on cree un schema au demarrage de l'appli ca cree un couplage si on remplace 
 ```k rollout restart```
 
 est une bonne commande pour relancer les pods proprement.
+
+## Jour 5
+Commande pour setup 
+
+kind delete cluster --name lab && kind create cluster --name lab
+kind load docker-image playlist-api:0.1.0 --name lab
+k run postgres --image=postgres:18.7-alpine3.25 --port=5432 \
+  --env=POSTGRES_USER=playlist --env=POSTGRES_PASSWORD=change-me --env=POSTGRES_DB=playlist
+k expose pod postgres --port=5432
+k apply -f k8s/
+k port-forward svc/playlist-api 8080:80
+
+ConfigMaps : API objet qui permet de stocker des donnes non confidentielles sous forme de variable d'environnement, d'argument CLI ou de fichier de config dans un volume
+Ca permet de decoupler les choses spéficiques à l'env de l'image du contaire i.e plus de portabilité.
+Pas d'encryption ni de secret!
+
+Secrets :
+Par contre ici c'est un objet qui va contenir les mots de passe, les token de clé api etc etc
+Ils sont independants des pods qui les utilisent donc y a moins de risque de les exposer, pareil on les recupere sous forme de variable env
+Les secrets sont pas chiffrés mais encodés ce qui les protege c'est les droits d'accès.
+
+C'est assez facile de creer les secrets et de les lire/decoder. On peut meme le faire avec k9s c'est top! 
+On cree pas les secrets ici on va utiliser des outils comme Sealed ou External Secrets.
+
+Question quelle difference entre rollout restart et apply du coup? QUe se passe t-il vraiment dans ces deux commandes ?
+
+Un secret encodé se decode facilement ainsi il ne faut pas le commit mais le garder de son coté.
+La modification d'un ConfigMap ne se réalise pas directement car quand on apply on fait une commande declarative le deploiement voit que son nom donc si le modele ne change pas alors aucun pod ne change pour faire ca ona besoin de relancer carrement les pods avec un rollout restart
+
+Ainsi on peut resumer la difference ainsi 
+apply : changement de description, kube va dedire ce qu'il faut faire parfois une maj parfois rien, par exemple quand on change la mémoire alors il change direct et redeploie
+rollout restart : on force la maj sans rien changer donc on relit la configuration
+
+Kustomize et helm permettent de faire d'automatiser les rollout quand on modifie la ConfigMap
+
+128 represente le exit code donc si on ajoute le 9 du SIGKILL ca veut dire que le container n'as pu start et qu'on l'a tué sans laisser faire. 
+
+La request c'est ce dont va laisser utiliser le container utiliser et qu'on va lui reserver mais la limit c'est le plafond s'il le depasse il est tué.
+

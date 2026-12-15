@@ -20,9 +20,21 @@ spec:
         name: playlist-api
         ports:
         - containerPort: 8000
+        envFrom:
+        - configMapRef:
+            name: playlist-api-config
         env:
         - name: DATABASE_URL
-          value: postgresql://playlist:change-me@postgres:5432/playlist
+          valueFrom:
+            secretKeyRef:
+              name: playlist-api-db
+              key: DATABASE_URL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            memory: 256Mi
         startupProbe:
           httpGet: { path: /healthz, port: 8000 }
           periodSeconds: 2
