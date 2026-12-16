@@ -162,7 +162,23 @@ rollout restart : on force la maj sans rien changer donc on relit la configurati
 
 Kustomize et helm permettent de faire d'automatiser les rollout quand on modifie la ConfigMap
 
-128 represente le exit code donc si on ajoute le 9 du SIGKILL ca veut dire que le container n'as pu start et qu'on l'a tué sans laisser faire. 
+128 represente le exit code donc si on ajoute le 9 du SIGKILL ca veut dire que le container a start mais qu'il a reach le plafond de memoire et qu'on l'a tué. S'il n'avait 
 
-La request c'est ce dont va laisser utiliser le container utiliser et qu'on va lui reserver mais la limit c'est le plafond s'il le depasse il est tué.
+La request c'est ce qui est reservé et garanti kube va faire en sorte de choisir un noeud pour ca et qu'on va lui reserver mais la limit c'est le plafond s'il le depasse il est tué. pour la mémoire pour le cpu on a seulement un ralentissement.
 
+
+## Jour 6
+StatefulSet :
+Permet d'avoir des noms de pods stables et choisi selon les besoins par exemple postgres-0 au lieu des noms aléatoires du Deployment
+En terme de stockage ona  un volume dédiée par pods qui va le suivre meme quand il est recrée (cf comment ca fonctionnait avec Kubeflow), le demarrage se fait dans l'odre et l'usage du coup plutot pour des base de données ou des files de message
+Ainsi le StatefulSet gere vraiment un groupe de pods avec une identité unique.  Plus d'intercheablité c'est important. 
+Utile pour les choses stable avec identifiants reseaux inique, pour du stockage persistant, pour les truc ordonnées avec un deploiement graceful et le scale
+La stabilité est synonyme de persistence entre les pod qui sont schedule et reschedule
+
+LE stockage repose sur le PVC (PersistentVolumeClaim) aka la demande (j'ai besoin d'un 1Go bro ) et le PV le PersistantVolume le vrai disque qui est offert. En plus on ajoute la StorageClass qui est la facon de creer le disque
+
+Ils ont besoin d'un Headless Service pour l'identié reseau des pods, c'est des services sans load balancer et pas un Single Service IP ca permet de se connecter sur des pods particulier parce que c'est la meme ip pour tout le monde
+
+La difference principale que j'ai remarqué entre le Deployment et le StatefulSet concretement c'est l'unicité des pods quand on les supprime on les recree c'est les memes noms, meme IP ils vont donc act pareil car relié au meme disque, la persistance gravec au connexion avec les pvc et pv.
+Les données sont stockés directement au sein du contenur lab-control-plane, si je supprime le cluster bye bye mes données.
+Si on met 3 replicas alors faut dupliquer les creations de données 3 fois avec potententiellement une migration, faut gerer les deletes, les updates etc qui va devoir se charger de tout ca en temps quasi reel? En tout cas pas Kubernetes faut un autre outil un opérateur genre CloudNativePG mais du coup faut pouvoir gerer sauvegarde, réplications etc.
