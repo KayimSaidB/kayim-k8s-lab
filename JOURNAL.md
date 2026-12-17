@@ -133,12 +133,18 @@ Commande pour setup
 
 kind delete cluster --name lab && kind create cluster --name lab
 kind load docker-image playlist-api:0.1.0 --name lab
-k run postgres --image=postgres:18.7-alpine3.25 --port=5432 \
-  --env=POSTGRES_USER=playlist --env=POSTGRES_PASSWORD=change-me --env=POSTGRES_DB=playlist
-k expose pod postgres --port=5432
 k apply -f k8s/
 k port-forward svc/playlist-api 8080:80
 
+PW=$(openssl rand -hex 16)
+k create secret generic postgres-credentials \
+  --from-literal=POSTGRES_USER=playlist \
+  --from-literal=POSTGRES_PASSWORD=$PW \
+  --from-literal=POSTGRES_DB=playlist
+
+k create secret generic playlist-api-db \
+  --from-literal=DATABASE_URL=postgresql://playlist:$PW@postgres:5432/playlist \
+  --dry-run=client -o yaml | k apply -f -
 ConfigMaps : API objet qui permet de stocker des donnes non confidentielles sous forme de variable d'environnement, d'argument CLI ou de fichier de config dans un volume
 Ca permet de decoupler les choses spéficiques à l'env de l'image du contaire i.e plus de portabilité.
 Pas d'encryption ni de secret!
@@ -177,8 +183,11 @@ La stabilité est synonyme de persistence entre les pod qui sont schedule et res
 
 LE stockage repose sur le PVC (PersistentVolumeClaim) aka la demande (j'ai besoin d'un 1Go bro ) et le PV le PersistantVolume le vrai disque qui est offert. En plus on ajoute la StorageClass qui est la facon de creer le disque
 
-Ils ont besoin d'un Headless Service pour l'identié reseau des pods, c'est des services sans load balancer et pas un Single Service IP ca permet de se connecter sur des pods particulier parce que c'est la meme ip pour tout le monde
+Ils ont besoin d'un Headless Service pour l'identié reseau des pods, c'est des services sans load balancer et pas un Single Service IP ca permet de se connecter sur des pods particulier donc des DNS persos.
 
-La difference principale que j'ai remarqué entre le Deployment et le StatefulSet concretement c'est l'unicité des pods quand on les supprime on les recree c'est les memes noms, meme IP ils vont donc act pareil car relié au meme disque, la persistance gravec au connexion avec les pvc et pv.
+La difference principale que j'ai remarqué entre le Deployment et le StatefulSet concretement c'est l'unicité des pods quand on les supprime on les recree c'est les memes noms, pas les memes IP ils vont donc act pareil car relié au meme disque, la persistance gravec au connexion avec les pvc et pv.
 Les données sont stockés directement au sein du contenur lab-control-plane, si je supprime le cluster bye bye mes données.
-Si on met 3 replicas alors faut dupliquer les creations de données 3 fois avec potententiellement une migration, faut gerer les deletes, les updates etc qui va devoir se charger de tout ca en temps quasi reel? En tout cas pas Kubernetes faut un autre outil un opérateur genre CloudNativePG mais du coup faut pouvoir gerer sauvegarde, réplications etc.
+Si on met 3 replicas alors faut dupliquer les creations de données 3 fois avec potententiellement une migration, faut gerer les deletes, les updates etc qui va devoir se charger de tout ca en temdps quasi reel? En tout cas pas Kubernetes faut un autre outil un opérateur genre CloudNativePG mais du coup faut pouvoir gerer sauvegarde, réplications etc.
+
+Autre element a noter : 
+CreateContainerConfigError peut arriver si on essaye de creer un container sans secret, faire tourner une base peut necessiter un service géré comme Cloud SQL, ce sera surment a creuser a un moment donné
