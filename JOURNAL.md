@@ -191,3 +191,6 @@ Si on met 3 replicas alors faut dupliquer les creations de données 3 fois avec 
 
 Autre element a noter : 
 CreateContainerConfigError peut arriver si on essaye de creer un container sans secret, faire tourner une base peut necessiter un service géré comme Cloud SQL, ce sera surment a creuser a un moment donné
+L'addresse IP c'est comme le numero de tel, le dns c'est le nom de contact. Dans le cas d'un service headless, le numero change mais le contact est toujours le meme, dans le cas d'un deployment les deux changent mais grace au service tous les numéros sont redirigés vers le meme
+
+Avec un Service headless, le contact (le nom) reste le même mais son numéro (l'IP du pod) change : le DNS donne directement le numéro du moment. Avec un Service classique devant un Deployment, les pods changent de nom et de numéro, mais on appelle le Service, qui garde le même nom et le même numéro, comme un standard téléphonique qui redirige vers un pod disponible. 
